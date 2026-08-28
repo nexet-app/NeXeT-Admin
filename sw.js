@@ -1,7 +1,7 @@
-// Service Worker پنل ادمین آیرون‌لاگ
+// Service Worker پنل ادمین NeXeT
 // هدف اصلی: قابلیت نصب PWA. عمداً هیچ داده‌ای (به‌خصوص پاسخ‌های /admin/...) کش نمی‌شود
 // تا همیشه آخرین وضعیت لایسنس‌ها/کاربران از سرور نمایش داده شود.
-const CACHE_NAME = 'ironlog-admin-shell-v1';
+const CACHE_NAME = 'nexet-admin-shell-v1';
 const SHELL_FILES = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
