@@ -1,7 +1,7 @@
 {
-  "name": "پنل مدیر آیرون‌لاگ",
-  "short_name": "ادمین آیرون‌لاگ",
-  "description": "پنل مدیریت لایسنس‌ها و آمار کاربران آیرون‌لاگ",
+  "name": "پنل مدیر NeXeT",
+  "short_name": "ادمین NeXeT",
+  "description": "پنل مدیریت لایسنس‌ها و آمار کاربران NeXeT",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
