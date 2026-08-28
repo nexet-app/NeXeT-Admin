@@ -7,12 +7,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ادمین آیرون‌لاگ">
-<meta name="description" content="پنل مدیریت لایسنس‌ها و آمار کاربران آیرون‌لاگ">
+<meta name="apple-mobile-web-app-title" content="ادمین NeXeT">
+<meta name="description" content="پنل مدیریت لایسنس‌ها و آمار کاربران NeXeT">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<title>پنل مدیر آیرون‌لاگ</title>
+<title>پنل مدیر NeXeT</title>
 <style>
 :root{
   --bg:#08080a; --bg2:#1a1a1e; --card:rgba(255,255,255,0.045); --border:rgba(255,255,255,0.09);
@@ -144,12 +144,10 @@ td{padding:9px 5px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align
 <body>
 
 <div id="login-screen">
-  <div class="logo">IL</div>
-  <h1 style="text-align:center;">پنل مدیر آیرون‌لاگ</h1>
+  <div class="logo">NX</div>
+  <h1 style="text-align:center;">پنل مدیر NeXeT</h1>
   <div class="sub" style="text-align:center;">فقط برای مدیر — دسترسی محدود</div>
   <div class="card" style="margin-top:18px;text-align:right;">
-    <label>آدرس Worker</label>
-    <input type="text" class="ltr" id="worker-url-input" placeholder="https://ironlog-licenses.xxx.workers.dev" style="margin-bottom:14px;">
     <label>رمز مدیریت (Admin Key)</label>
     <input type="password" id="admin-key-input" placeholder="رمز خود را وارد کنید">
     <div id="login-error"></div>
@@ -160,7 +158,7 @@ td{padding:9px 5px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align
 <div id="app-screen">
   <div class="toolbar">
     <div>
-      <h1>پنل مدیر آیرون‌لاگ</h1>
+      <h1>پنل مدیر NeXeT</h1>
       <div class="sub" id="last-updated">—</div>
     </div>
     <div style="display:flex;gap:6px;">
@@ -311,16 +309,15 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove('show'), 2400);
 }
 
-https://nexet.apps.teh11.abrhapaas.com
+const DEFAULT_WORKER_URL = 'https://nexet.apps.teh11.abrhapaas.com';
+
 function loadSaved() {
-  workerUrl = localStorage.getItem('ironlog_admin_worker_url_v2') || DEFAULT_WORKER_URL;
-  adminKey = localStorage.getItem('ironlog_admin_key_v2') || '';
+  workerUrl = localStorage.getItem('nexet_admin_worker_url_v2') || DEFAULT_WORKER_URL;
+  adminKey = localStorage.getItem('nexet_admin_key_v2') || '';
   if (workerUrl && adminKey) {
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app-screen').style.display = 'block';
     loadAll();
-  } else {
-    document.getElementById('worker-url-input').value = workerUrl;
   }
 }
 
@@ -335,26 +332,25 @@ async function adminFetch(path, opts = {}) {
 }
 
 async function doLogin() {
-  const url = document.getElementById('worker-url-input').value.trim();
   const key = document.getElementById('admin-key-input').value.trim();
   const errEl = document.getElementById('login-error');
   errEl.textContent = '';
-  if (!url || !key) { errEl.textContent = 'آدرس Worker و رمز را وارد کنید'; return; }
-  workerUrl = url; adminKey = key;
+  if (!key) { errEl.textContent = 'رمز را وارد کنید'; return; }
+  workerUrl = DEFAULT_WORKER_URL; adminKey = key;
   try {
     await adminFetch('/admin/licenses');
-    localStorage.setItem('ironlog_admin_worker_url_v2', url);
-    localStorage.setItem('ironlog_admin_key_v2', key);
+    localStorage.setItem('nexet_admin_worker_url_v2', workerUrl);
+    localStorage.setItem('nexet_admin_key_v2', key);
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app-screen').style.display = 'block';
     loadAll();
   } catch (e) {
-    errEl.textContent = 'رمز یا آدرس نادرست است، یا اتصال برقرار نشد';
+    errEl.textContent = 'رمز نادرست است، یا اتصال برقرار نشد';
   }
 }
 
 function logout() {
-  localStorage.removeItem('ironlog_admin_key_v2');
+  localStorage.removeItem('nexet_admin_key_v2');
   location.reload();
 }
 
@@ -594,7 +590,7 @@ async function saveNote() {
 function exportLicensesCSV() {
   const rows = [['کد', 'وضعیت', 'یادداشت', 'تاریخ ساخت', 'تاریخ فعال‌سازی', 'شناسه دستگاه']];
   licensesCache.forEach(l => rows.push([l.code, l.status, l.note || '', l.createdAt || '', l.activatedAt || '', l.deviceId || '']));
-  downloadCSV(rows, 'ironlog-licenses.csv');
+  downloadCSV(rows, 'nexet-licenses.csv');
 }
 
 // ─── DEVICES / USERS ───
@@ -661,7 +657,7 @@ function exportDevicesCSV() {
     const s = d.stats || {};
     rows.push([d.deviceId, d.licenseCode || '', d.appVersion || '', s.daysCount ?? '', s.totalWorkouts ?? '', s.totalSets ?? '', s.streak ?? '', d.firstSeen || '', d.lastSeen || '', d.visits ?? '']);
   });
-  downloadCSV(rows, 'ironlog-devices.csv');
+  downloadCSV(rows, 'nexet-devices.csv');
 }
 
 function downloadCSV(rows, filename) {
